@@ -79,6 +79,8 @@ test('contract-renewal-radar', () => {
   assert.deepEqual(Object.values(c).map(x => x.status), ['missed_notice', 'act_now', 'act_now', 'upcoming', 'expired', 'later']);
   assert.equal(c.Cleaning.end_date, '2027-01-15'); assert.equal(c.Cleaning.notice_deadline, '2026-12-16');
   assert.equal(C.iso(con.addMonths(C.parseDate('2026-01-31'), 1)), '2026-02-28'); assert.equal(C.iso(con.addMonths(C.parseDate('2026-01-31'), 2)), '2026-03-31');
+  const uids = con.toIcs([1, 2].map(n => ({ ...c.Cleaning, contract: `สัญญาเช่าสาขา ${n}` })), today).match(/^UID:.*$/gm);
+  assert.equal(new Set(uids).size, 2);
   const ics = con.toIcs([{ ...c.Cleaning, contract: 'สัญญาทำความสะอาดสำนักงานใหญ่, ชั้น 5; อาคาร A' }], today);
   assert.ok(ics.split('\r\n').every(l => Buffer.byteLength(l) <= 75)); assert.match(ics.replace(/\r\n /g, ''), /ใหญ่\\, ชั้น 5\\; อาคาร/);
 });
@@ -119,6 +121,8 @@ test('feedback-miner', () => {
   const r = fee.analyze(rows(text('feedback-miner', 'reviews.csv'), fee.spec), JSON.parse(text('feedback-miner', 'themes.json'))), d = r.rows[0];
   assert.deepEqual([d.theme, d.mentions, d.low_ratings, d.recent, d.previous, d.trend], ['delivery', 6, 4, 5, 1, 'up']);
   assert.equal(r.summary.duplicates_removed, 1); assert.equal(r.summary.untagged, 1);
+  const same = fee.analyze(rows('text,rating\nดีมาก,5\nดีมาก,5\nดีมาก,5', fee.spec), { good: ['ดี'] }).summary;
+  assert.deepEqual([same.reviews, same.duplicates_removed, same.possible_duplicates], [3, 0, 2]);
   assert.throws(() => fee.analyze([], { a: [''] }), /themes must look like/);
 });
 test('listing-qa', () => {
@@ -127,5 +131,7 @@ test('listing-qa', () => {
   for (const [c, ok] of [['4006381333931', true], ['036000291452', true], ['96385074', true], ['4006381333932', false], ['123', false]]) assert.equal(lis.validGtin(c), ok, c);
   const q = t => lis.analyze(rows(`sku,title\nA,${t}`, lis.spec), { banned_words: ['cures', 'รักษาโรค'] }).rows[0].errors.length;
   assert.deepEqual([q('Strap secures bag'), q('Cures all'), q('สบู่รักษาโรคผิว')], [0, 1, 1]);
+  const no1 = t => lis.analyze(rows(`sku,title\nA,${t}`, lis.spec), { banned_words: ['no.1', '100% (safe)'] }).rows[0].errors.length;
+  assert.deepEqual([no1('No.1 mug'), no1('nox1 mug'), no1('Is 100% (safe) now')], [1, 0, 1]);
   assert.throws(() => lis.analyze([], { titel_max: 5 }), /Unknown rule: titel_max/);
 });

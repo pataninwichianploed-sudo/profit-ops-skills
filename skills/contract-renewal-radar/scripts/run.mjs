@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import { cli, loadTable, money, iso, DAY } from './common.mjs';
 
 export const spec = {
@@ -46,10 +47,10 @@ export function toIcs(rows, today) {
   const day = t => iso(t).replace(/-/g, '');
   const events = rows.filter(r => r.days_to_deadline >= 0 && !['expired', 'check_term'].includes(r.status)).flatMap(r => {
     const t = Date.parse(r.notice_deadline);
-    return ['BEGIN:VEVENT', `UID:${Buffer.from(r.contract).toString('hex').slice(0, 60)}-${day(t)}@contract-renewal-radar`, `DTSTAMP:${day(today)}T000000Z`,
+    return ['BEGIN:VEVENT', `UID:${createHash('sha256').update(`${r.contract}|${r.end_date}`).digest('hex').slice(0, 32)}@contract-renewal-radar`, `DTSTAMP:${day(today)}T000000Z`,
       `DTSTART;VALUE=DATE:${day(t)}`, `DTEND;VALUE=DATE:${day(t + DAY)}`, `SUMMARY:${esc('Notice deadline: ' + r.contract)}`,
       `DESCRIPTION:${esc(`Contract ends ${r.end_date}. Auto-renew: ${r.auto_renew ? 'yes' : 'no'}.`)}`,
-      'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Contract notice deadline', 'TRIGGER:-P14D', 'END:VALARM', 'END:VEVENT'];
+      ...['-P14D', '-P1D'].flatMap(w => ['BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Contract notice deadline', `TRIGGER:${w}`, 'END:VALARM']), 'END:VEVENT'];
   });
   return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//profit-ops-skills//contract-renewal-radar//EN', ...events, 'END:VCALENDAR'].map(fold).join('\r\n') + '\r\n';
 }

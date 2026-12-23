@@ -34,6 +34,7 @@ description: "Turn reviews, survey answers or support messages into ranked theme
 
 - หนึ่งรีวิวอยู่ได้หลายประเด็น ผลรวมจึงเกิน 100% ได้
 - `coverage_pct` ต่ำกว่า 80 ให้อ่าน `untagged_sample` เพิ่มคำ แล้วรันใหม่
+- `duplicates_removed` ตัดเฉพาะ `review_id` ที่ซ้ำ ส่วน `possible_duplicates` คือข้อความ คะแนน และวันที่เหมือนกัน แต่ยังนับอยู่ ให้ถามผู้ใช้ว่าซ้ำจริงไหม
 - `trend: too_few` ข้อมูลน้อยเกินกว่าจะบอกแนวโน้ม
 
 ## รูปแบบสรุป

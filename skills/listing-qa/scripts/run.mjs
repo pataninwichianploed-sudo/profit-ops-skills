@@ -19,7 +19,7 @@ export function validGtin(code) {
 }
 /** Latin wording must be whole words, so "cures" does not flag "secures". Thai matches anywhere. */
 function hasWord(body, w) {
-  const e = w.replace(/[.*+?^${}()|[\]\\]/g, '\\const size = s =>');
+  const e = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   return new RegExp((/^[a-z0-9]/.test(w) ? '(?<![a-z0-9])' : '') + e + (/[a-z0-9]$/.test(w) ? '(?![a-z0-9])' : '')).test(body);
 }
 const size = s => [...s].length;

@@ -1,6 +1,7 @@
 import { cli, loadTable, readJson, iso, round, DAY, InputError } from './common.mjs';
 
 export const spec = {
+  review_id: { fallback: '', aliases: ['id', 'รหัสรีวิว'] },
   text: { required: true, aliases: ['review', 'comment', 'feedback', 'รีวิว', 'ความคิดเห็น'] },
   rating: { type: 'number', min: 1, aliases: ['stars', 'score', 'คะแนน'] },
   date: { type: 'date', aliases: ['วันที่'] },
@@ -19,8 +20,10 @@ export function analyze(input, themes, { window = 30, negative = 3 } = {}) {
   if (!themes || typeof themes !== 'object' || Array.isArray(themes) || !Object.keys(themes).length
     || !Object.values(themes).every(w => Array.isArray(w) && w.length && w.every(x => typeof x === 'string' && x.trim())))
     throw new InputError('themes must look like {"theme name": ["keyword", ...]}, with no empty lists or keywords');
-  const seen = new Set();
-  const list = input.filter(r => { const k = `${r.text.toLowerCase().replace(/\s+/g, ' ')}|${r.rating}|${r.date}`; return !seen.has(k) && seen.add(k); });
+  // Only a repeated review_id proves a duplicate: many customers really do write the same short text.
+  const seen = new Set(), same = new Set();
+  const list = input.filter(r => !r.review_id || (!seen.has(r.review_id) && seen.add(r.review_id)));
+  const possible = list.filter(r => { const k = `${r.text.toLowerCase().replace(/\s+/g, ' ')}|${r.rating}|${r.date}`; return same.has(k) || !same.add(k); }).length;
   const last = list.reduce((a, r) => r.date !== null && r.date > a ? r.date : a, -Infinity);
   const avg = l => { const s = l.filter(r => r.rating !== null); return s.length ? round(s.reduce((a, r) => a + r.rating, 0) / s.length, 2) : null; };
   const low = l => l.filter(r => r.rating !== null && r.rating <= negative);
@@ -39,7 +42,7 @@ export function analyze(input, themes, { window = 30, negative = 3 } = {}) {
   const rest = list.filter(r => !tagged.has(r));
   return {
     summary: {
-      reviews: list.length, duplicates_removed: input.length - list.length, avg_rating: avg(list), low_ratings: low(list).length, latest: last > 0 ? iso(last) : null,
+      reviews: list.length, duplicates_removed: input.length - list.length, possible_duplicates: possible, avg_rating: avg(list), low_ratings: low(list).length, latest: last > 0 ? iso(last) : null,
       untagged: rest.length, coverage_pct: list.length ? round(tagged.size / list.length * 100, 1) : 0,
     },
     rows, untagged_sample: rest.slice(0, 20).map(r => ({ line: r.line, rating: r.rating, text: r.text })), problems: [],
