@@ -1,0 +1,5 @@
+customer,mrr,last_active,usage_before,usage_now,open_tickets,nps,payment_failed
+Alpha,5000,2026-10-20,100,40,3,4,no
+Beta,12000,2026-11-15,100,70,1,9,no
+Gamma,3000,2026-11-30,100,110,0,10,no
+Delta,8000,,,,2,,

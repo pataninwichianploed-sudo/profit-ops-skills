@@ -1,0 +1,7 @@
+invoice_id,customer,amount,due_date,paid,disputed
+A1,Alpha,1000,2026-11-26,0,no
+A2,Alpha,500,2026-10-22,100,no
+B1,Beta,3000,2026-08-23,0,no
+C1,Gamma,800,2026-11-11,0,yes
+D1,Delta,600,2026-12-20,0,no
+E1,Echo,200,2026-11-01,250,no

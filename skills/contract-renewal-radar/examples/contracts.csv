@@ -1,0 +1,7 @@
+contract,owner,end_date,notice_days,auto_renew,annual_value,term_months
+Office lease,Ann,2027-02-28,90,no,360000,12
+Cloud hosting,Ben,2026-12-31,60,yes,120000,12
+CRM licence,Ben,2027-03-31,60,yes,90000,12
+Cleaning,Ann,2026-01-15,30,yes,48000,12
+Insurance,Ann,2026-06-30,30,no,20000,
+Security,Ann,2027-12-31,30,no,60000,12

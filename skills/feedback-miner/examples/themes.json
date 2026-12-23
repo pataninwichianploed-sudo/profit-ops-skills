@@ -1,0 +1,6 @@
+{
+  "delivery": ["ship", "deliver", "จัดส่ง", "ส่งไว", "ส่งช้า"],
+  "packaging": ["box", "กล่อง", "บุบ"],
+  "app stability": ["crash", "error", "แอปค้าง"],
+  "support": ["support", "แอดมิน"]
+}

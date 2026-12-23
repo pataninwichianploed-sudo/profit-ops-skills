@@ -1,0 +1,9 @@
+{
+  "_note": "ตัวเลขตัวอย่างเท่านั้น ให้แก้ตามกฎล่าสุดของแพลตฟอร์มที่ขายจริง",
+  "title_min": 10,
+  "title_max": 120,
+  "description_min": 30,
+  "images_min": 3,
+  "required": ["title", "description", "price", "category"],
+  "banned_words": ["best in the world", "cures", "รักษาโรค"]
+}

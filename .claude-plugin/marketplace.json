@@ -1,0 +1,17 @@
+{
+  "name": "profit-ops-skills",
+  "owner": {
+    "name": "pataninwichianploed-sudo",
+    "url": "https://github.com/pataninwichianploed-sudo"
+  },
+  "metadata": {
+    "description": "Ten business skills: reconciliation, collections, subscriptions, contracts, RFPs, quotes, inventory, churn, feedback and listing checks."
+  },
+  "plugins": [
+    {
+      "name": "profit-ops-skills",
+      "source": "./",
+      "description": "Ten business skills: reconciliation, collections, subscriptions, contracts, RFPs, quotes, inventory, churn, feedback and listing checks."
+    }
+  ]
+}

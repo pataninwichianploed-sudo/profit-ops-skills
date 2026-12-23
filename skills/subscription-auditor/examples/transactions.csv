@@ -1,0 +1,16 @@
+date,merchant,amount,category
+2026-08-05,DESIGNTOOL 88123,-300,design
+2026-09-05,DESIGNTOOL 88456,-300,design
+2026-10-05,DESIGNTOOL 88999,-360,design
+2026-11-05,DESIGNTOOL 89111,-360,design
+2026-09-12,Pixel Pro,-200,design
+2026-10-12,Pixel Pro,-200,design
+2026-11-12,Pixel Pro,-200,design
+2026-05-01,Old CRM,-900,sales
+2026-06-01,Old CRM,-900,sales
+2026-07-01,Old CRM,-900,sales
+2025-11-15,Domain Host,-1200,web
+2026-11-15,Domain Host,-1200,web
+2026-10-03,Coffee Shop,-85,food
+2026-10-09,Coffee Shop,-120,food
+2026-11-20,Client payment,50000,income
